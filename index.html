@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ka'akoume | Premium Chadian Kaak</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: #fdfaf4;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #b8892e;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+
+    nav ul li {
+      display: inline-block;
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #fddf91;
+    }
+
+    .language-select {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    select {
+      border-radius: 5px;
+      padding: 6px;
+      border: none;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    h2, h3 {
+      color: #b8892e;
+    }
+
+    .intro {
+      max-width: 800px;
+      margin: 0 auto 40px;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .product {
+      background: #fff;
+      width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .product-content {
+      padding: 15px;
+    }
+
+    .product-content h3 {
+      margin: 10px 0;
+      color: #b8892e;
+    }
+
+    .price {
+      font-weight: bold;
+      margin: 5px 0;
+      color: #222;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #b8892e;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #8c6820;
+    }
+
+    .section {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #fffdf0;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .review {
+      background-color: #fff8e1;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 700px;
+      margin: 40px auto;
+      font-style: italic;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background-color: #b8892e;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 700px) {
+      .products {
+        flex-direction: column;
+        align-items: center;
+      }
+      header h1 {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* Modal for Order Choice */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 20px;
+      color: #b8892e;
+    }
+
+    .modal-content a {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      background: #b8892e;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .modal-content a:hover {
+      background: #8c6820;
+    }
+
+    .close-btn {
+      background: red;
+      margin-top: 20px;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ka'akoume</h1>
+    <nav>
+      <ul>
+        <li><a href="#home" data-en="Home" data-fr="Accueil" data-ar="الرئيسية">Home</a></li>
+        <li><a href="#products" data-en="Varieties" data-fr="Variétés" data-ar="الأنواع">Varieties</a></li>
+        <li><a href="#order" data-en="Order" data-fr="Commander" data-ar="طلب">Order</a></li>
+        <li><a href="#about" data-en="About Us" data-fr="À propos" data-ar="معلومات عنا">About Us</a></li>
+        <li><a href="#contact" data-en="Contact Us" data-fr="Contactez-nous" data-ar="اتصل بنا">Contact Us</a></li>
+        <li><a href="#reviews" data-en="Reviews" data-fr="Avis" data-ar="آراء">Reviews</a></li>
+      </ul>
+    </nav>
+    <div class="language-select">
+      <select id="languageSwitcher">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="intro">
+      <h2 data-en="Welcome to Ka'akoume!" data-fr="Bienvenue chez Ka'akoume !" data-ar="مرحبًا بكم في كعكومي!">Welcome to Ka'akoume!</h2>
+      <p data-en="Taste the finest Chadian Kaak — a sweet tradition, freshly baked with love and heritage."
+         data-fr="Goûtez le meilleur Kaak tchadien — une douceur traditionnelle, cuite avec amour et savoir-faire."
+         data-ar="تذوّق أفضل كعك تشادي — تقليد حلو يُخبز بالحب والتراث.">
+         Taste the finest Chadian Kaak — a sweet tradition, freshly baked with love and heritage.
+      </p>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="products">
+      <div class="product">
+        <img src="Classic Kaak.jpg" alt="Classic Kaak">
+        <div class="product-content">
+          <h3 data-en="Classic Kaak" data-fr="Kaak Classique" data-ar="كعك تقليدي">Classic Kaak</h3>
+          <p data-en="Our authentic, crunchy Kaak baked with pure butter and golden perfection."
+             data-fr="Notre Kaak authentique, croustillant et doré à la perfection."
+             data-ar="كعكنا الأصيل المقرمش والمخبوز بالزبدة النقية حتى الكمال.">
+             Our authentic, crunchy Kaak baked with pure butter and golden perfection.
+          </p>
+          <div class="price">5000 FCFA / pack</div>
+          <a class="btn" onclick="orderModal.style.display='block'">Order Now</a>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="Sesame Kaak.jpg" alt="Sesame Kaak">
+        <div class="product-content">
+          <h3 data-en="Sesame Kaak" data-fr="Kaak au Sésame" data-ar="كعك بالسمسم">Sesame Kaak</h3>
+          <p data-en="Golden rings coated with sesame seeds for a crunchy, nutty taste."
+             data-fr="Anneaux dorés enrobés de graines de sésame pour une saveur croquante et noisette."
+             data-ar="حلقات ذهبية مغطاة ببذور السمسم لمذاق مقرمش ومكسرات.">
+             Golden rings coated with sesame seeds for a crunchy, nutty taste.
+          </p>
+          <div class="price">6000 FCFA / pack</div>
+          <a class="btn" onclick="orderModal.style.display='block'">Order Now</a>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="Chocolate Kaak.jpg" alt="Chocolate Kaak">
+        <div class="product-content">
+          <h3 data-en="Chocolate Kaak" data-fr="Kaak au Chocolat" data-ar="كعك بالشوكولاتة">Chocolate Kaak</h3>
+          <p data-en="Soft inside, crispy outside — made with rich cocoa for chocolate lovers."
+             data-fr="Moelleux à l'intérieur, croustillant à l'extérieur — pour les amateurs de chocolat."
+             data-ar="ناعم من الداخل، مقرمش من الخارج — مصنوع لعشاق الشوكولاتة.">
+             Soft inside, crispy outside — made with rich cocoa for chocolate lovers.
+          </p>
+          <div class="price">7000FCFA / pack</div>
+          <a class="btn" onclick="orderModal.style.display='block'">Order Now</a>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="Honey Kaak.jpg" alt="Honey Kaak">
+        <div class="product-content">
+          <h3 data-en="Honey Kaak" data-fr="Kaak au Miel" data-ar="كعك بالعسل">Honey Kaak</h3>
+          <p data-en="Sweetened with pure honey — soft, aromatic, and unforgettable."
+             data-fr="Sucré avec du miel pur — doux, parfumé et inoubliable."
+             data-ar="محلى بالعسل النقي — ناعم، عطري، ولا يُنسى.">
+             Sweetened with pure honey — soft, aromatic, and unforgettable.
+          </p>
+          <div class="price">10000FCFA / pack</div>
+          <a class="btn" onclick="orderModal.style.display='block'">Order Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="section">
+      <h3 data-en="Place Your Order" data-fr="Passez votre commande" data-ar="قم بطلبك">Place Your Order</h3>
+      <p data-en="Click the order button to choose how you want to order: call or message." 
+         data-fr="Cliquez sur le bouton de commande pour choisir comment commander : appel ou message."
+         data-ar="انقر على زر الطلب لاختيار كيفية الطلب: مكالمة أو رسالة.">
+         Click the order button to choose how you want to order: call or message.
+      </p>
+      <button class="btn" id="orderBtn">Order Now</button>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section">
+      <h3 data-en="About Us" data-fr="À propos" data-ar="معلومات عنا">About Us</h3>
+      <p data-en="Ka'akoume is a family-run bakery in Chad, dedicated to making the finest Kaak with love, tradition, and natural ingredients."
+         data-fr="Ka'akoume est une boulangerie familiale au Tchad, dédiée à la préparation du meilleur Kaak avec amour, tradition et ingrédients naturels."
+         data-ar="كعكومي هي مخبز عائلي في تشاد، ملتزم بصنع أفضل كعك بالحب والتقاليد والمكونات الطبيعية.">
+         Ka'akoume is a family-run bakery in Chad, dedicated to making the finest Kaak with love, tradition, and natural ingredients.
+      </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <h3 data-en="Contact Us" data-fr="Contactez-nous" data-ar="اتصل بنا">Contact Us</h3>
+      <ul>
+        <li>📞 +235 66359229</li>
+        <li>✉️ mdjassirfadoul@gmail.com</li>
+        <li>📱 WhatsApp: <a href="https://whatsapp.com/dl/" target="_blank">Chat Now</a></li>
+      </ul>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="review">
+      <p data-en="“The best Kaak I’ve ever tasted — crunchy, sweet, and fresh!” — A happy customer"
+         data-fr="« Le meilleur Kaak que j’ai jamais goûté — croustillant, sucré et frais ! » — Un client heureux"
+         data-ar="“أفضل كعك تذوقته على الإطلاق — مقرمش، حلو وطازج!” — زبون سعيد">
+         “The best Kaak I’ve ever tasted — crunchy, sweet, and fresh!” — A happy customer
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Ka'akoume | All rights reserved</p>
+  </footer>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <h3>Choose How to Order</h3>
+      <a href="tel:+23566359229">📞 Call Now</a>
+      <a href="https://whatsapp.com/dl/" target="_blank">💬 WhatsApp</a>
+      <br>
+      <button class="btn close-btn" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const switcher = document.getElementById('languageSwitcher');
+    switcher.addEventListener('change', function() {
+      const lang = this.value;
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+      document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.style.textAlign = lang === 'ar' ? 'right' : 'center';
+    });
+
+    // Order Modal
+    const orderBtn = document.getElementById('orderBtn');
+    const orderModal = document.getElementById('orderModal');
+    const closeModal = document.getElementById('closeModal');
+
+    orderBtn.onclick = () => orderModal.style.display = 'block';
+    closeModal.onclick = () => orderModal.style.display = 'none';
+    window.onclick = (e) => { if(e.target == orderModal) orderModal.style.display = 'none'; }
+  </script>
+</body>
+</html>
